@@ -255,6 +255,11 @@ namespace ThunderKit.Core.Data
             foreach (var dependency in package.dependencies)
             {
                 var dep = yieldLatestVersions ? groupMap[dependency.groupDependencyId]["latest"] : dependency;
+                if (dep.name.Contains("RoR2BepInExPack"))
+                {
+                    dep = groupMap[dependency.groupDependencyId]["1.37.0"];
+                }
+
                 foreach (var subDependency in EnumerateDependencies(dep, yieldLatestVersions))
                     yield return subDependency;
             }
